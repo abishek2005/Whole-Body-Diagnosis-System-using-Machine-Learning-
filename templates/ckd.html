@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block extra_styles %}
+.form-page { padding: 4rem 0 6rem; max-width: 560px; margin: 0 auto; }
+.back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.82rem; margin-bottom: 2.5rem; transition: color 0.2s; }
+.back-link:hover { color: #0099ff; }
+.form-icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; background: rgba(0,153,255,0.08); border: 1px solid rgba(0,153,255,0.2); margin-bottom: 1.25rem; }
+.form-title { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+.form-subtitle { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 2rem; }
+.form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+.field-group { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; }
+.field { display: flex; flex-direction: column; gap: 0.5rem; }
+.field label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+.field label .unit { font-size: 0.7rem; color: var(--text-dim); font-weight: 400; text-transform: none; letter-spacing: 0; background: var(--surface2); border: 1px solid var(--border); padding: 0.1rem 0.45rem; border-radius: 4px; }
+.field input { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; transition: all 0.2s; outline: none; width: 100%; -webkit-appearance: none; }
+.field input::placeholder { color: var(--text-dim); }
+.field input:focus { border-color: #0099ff; box-shadow: 0 0 0 3px rgba(0,153,255,0.1); background: var(--bg); }
+.field-hint { font-size: 0.72rem; color: var(--text-dim); }
+.submit-btn { width: 100%; padding: 0.9rem; background: #0099ff; color: #000; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.submit-btn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,153,255,0.3); }
+.normal-ranges { margin-top: 1.5rem; padding: 1rem 1.25rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; }
+.normal-ranges-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.75rem; }
+.range-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.range-item { display: flex; justify-content: space-between; font-size: 0.77rem; color: var(--text-muted); }
+.range-val { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="form-page">
+    <a href="/" class="back-link">← Back to Home</a>
+    <div class="form-icon">🫘</div>
+    <h1 class="form-title">Kidney Disease Screening</h1>
+    <p class="form-subtitle">Enter haematological and renal function values to assess Chronic Kidney Disease risk.</p>
+
+    <div class="form-card">
+      <form method="POST" action="/ckd">
+        <div class="field-group">
+          <div class="field">
+            <label>Age <span class="unit">years</span></label>
+            <input type="number" name="age" step="1" min="1" max="120" placeholder="e.g. 52" required>
+          </div>
+          <div class="field">
+            <label>Haemoglobin <span class="unit">g/dL</span></label>
+            <input type="number" name="hemo" step="0.1" min="0" placeholder="e.g. 13.5" required>
+            <span class="field-hint">Normal: 13.5–17.5 (male), 12–15.5 (female)</span>
+          </div>
+          <div class="field">
+            <label>Packed Cell Volume <span class="unit">%</span></label>
+            <input type="number" name="pcv" step="0.1" min="0" placeholder="e.g. 44" required>
+            <span class="field-hint">Normal: 38–50%</span>
+          </div>
+          <div class="field">
+            <label>Red Blood Cell Count <span class="unit">millions/µL</span></label>
+            <input type="number" name="rbcc" step="0.01" min="0" placeholder="e.g. 4.8" required>
+            <span class="field-hint">Normal: 4.5–5.9 (male), 4.0–5.2 (female)</span>
+          </div>
+          <div class="field">
+            <label>Serum Creatinine <span class="unit">mg/dL</span></label>
+            <input type="number" name="sc" step="0.01" min="0" placeholder="e.g. 1.1" required>
+            <span class="field-hint">Normal: 0.7–1.3 (male), 0.6–1.1 (female)</span>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Run Prediction →</button>
+      </form>
+
+      <div class="normal-ranges">
+        <div class="normal-ranges-title">Reference Ranges</div>
+        <div class="range-list">
+          <div class="range-item"><span>Haemoglobin</span><span class="range-val">12 – 17.5 g/dL</span></div>
+          <div class="range-item"><span>PCV</span><span class="range-val">38 – 50%</span></div>
+          <div class="range-item"><span>RBC Count</span><span class="range-val">4.0 – 5.9 M/µL</span></div>
+          <div class="range-item"><span>Serum Creatinine</span><span class="range-val">0.6 – 1.3 mg/dL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

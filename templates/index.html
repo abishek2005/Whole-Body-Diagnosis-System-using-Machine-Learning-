@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block extra_styles %}
+.hero {
+  padding: 7rem 0 4rem;
+  text-align: center;
+  position: relative;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(0,212,170,0.08);
+  border: 1px solid rgba(0,212,170,0.2);
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text-dim);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 5rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.25rem;
+}
+
+.divider {
+  width: 1px;
+  background: var(--border);
+  height: 50px;
+  align-self: center;
+}
+
+/* Cards Grid */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  padding-left: 1px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 6rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-color, var(--accent)), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-bright);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  background: var(--card-bg, rgba(0,212,170,0.08));
+  border: 1px solid var(--card-border, rgba(0,212,170,0.15));
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.feature-pill {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.55rem;
+  border-radius: 100px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.card-arrow {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.card:hover .card-arrow {
+  background: var(--card-color, var(--accent));
+  border-color: transparent;
+  color: #000;
+}
+
+/* Disclaimer */
+.disclaimer {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255,71,87,0.05);
+  border: 1px solid rgba(255,71,87,0.15);
+  border-radius: 10px;
+  margin-bottom: 4rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.disclaimer strong { color: var(--danger); }
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="hero">
+    <div class="hero-tag">AI-Powered Medical Screening</div>
+    <h1>Predict.<br><span>Prevent.</span><br>Protect.</h1>
+    <p>Machine learning models trained on clinical datasets to assist early detection of chronic diseases.</p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Disease Models</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-num">ML</div>
+        <div class="stat-label">Powered</div>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <div class="stat-num">Fast</div>
+        <div class="stat-label">Screening</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Select a module to begin screening</p>
+
+  <div class="cards-grid">
+    <a href="/diabetes" class="card" style="--card-color:#00d4aa;--card-bg:rgba(0,212,170,0.06);--card-border:rgba(0,212,170,0.15);">
+      <div class="card-icon">🩸</div>
+      <div>
+        <div class="card-title">Diabetes</div>
+        <div class="card-desc">Predict diabetes risk using HbA1c and blood glucose markers.</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-features">
+          <span class="feature-pill">HbA1c</span>
+          <span class="feature-pill">Glucose</span>
+          <span class="feature-pill">Age</span>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </a>
+
+    <a href="/ckd" class="card" style="--card-color:#0099ff;--card-bg:rgba(0,153,255,0.06);--card-border:rgba(0,153,255,0.15);">
+      <div class="card-icon">🫘</div>
+      <div>
+        <div class="card-title">Chronic Kidney</div>
+        <div class="card-desc">Assess kidney function using haematological and renal markers.</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-features">
+          <span class="feature-pill">Hemoglobin</span>
+          <span class="feature-pill">PCV</span>
+          <span class="feature-pill">Creatinine</span>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </a>
+
+    <a href="/cld" class="card" style="--card-color:#f59e0b;--card-bg:rgba(245,158,11,0.06);--card-border:rgba(245,158,11,0.15);">
+      <div class="card-icon">🫀</div>
+      <div>
+        <div class="card-title">Chronic Liver</div>
+        <div class="card-desc">Evaluate liver health through enzyme and protein levels.</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-features">
+          <span class="feature-pill">SGOT</span>
+          <span class="feature-pill">SGPT</span>
+          <span class="feature-pill">Bilirubin</span>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </a>
+
+    <a href="/heart" class="card" style="--card-color:#ff6b35;--card-bg:rgba(255,107,53,0.06);--card-border:rgba(255,107,53,0.15);">
+      <div class="card-icon">❤️</div>
+      <div>
+        <div class="card-title">Heart Disease</div>
+        <div class="card-desc">Screen cardiovascular risk with cholesterol and cardiac indicators.</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-features">
+          <span class="feature-pill">Cholesterol</span>
+          <span class="feature-pill">BP</span>
+          <span class="feature-pill">HR</span>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="disclaimer">
+    <strong>⚠ Medical Disclaimer:</strong> This tool is for educational and screening purposes only. It does not constitute medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional.
+  </div>
+</div>
+{% endblock %}

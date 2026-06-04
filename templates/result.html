@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block extra_styles %}
+.result-page {
+  padding: 5rem 0 6rem;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  margin-bottom: 3rem;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--accent); }
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+}
+
+.result-badge.positive {
+  background: rgba(255,71,87,0.1);
+  border: 1px solid rgba(255,71,87,0.3);
+  color: var(--danger);
+}
+
+.result-badge.negative {
+  background: rgba(46,213,115,0.1);
+  border: 1px solid rgba(46,213,115,0.3);
+  color: var(--success);
+}
+
+.result-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.result-disease {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+}
+
+.result-headline {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.result-headline.positive { color: var(--danger); }
+.result-headline.negative { color: var(--success); }
+
+.result-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+}
+
+/* Probability Ring */
+.prob-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.prob-ring-wrap {
+  position: relative;
+  width: 160px; height: 160px;
+  margin-bottom: 1rem;
+}
+
+.prob-ring-wrap svg {
+  transform: rotate(-90deg);
+  width: 100%; height: 100%;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--surface2);
+  stroke-width: 10;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ring-fill.positive { stroke: var(--danger); }
+.ring-fill.negative { stroke: var(--success); }
+
+.prob-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.prob-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.prob-num.positive { color: var(--danger); }
+.prob-num.negative { color: var(--success); }
+
+.prob-unit {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-weight: 500;
+  margin-top: 0.1rem;
+}
+
+.prob-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Info Card */
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.info-card-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+}
+
+.info-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.info-card.warning {
+  background: rgba(255,71,87,0.04);
+  border-color: rgba(255,71,87,0.15);
+}
+
+.info-card.clear {
+  background: rgba(46,213,115,0.04);
+  border-color: rgba(46,213,115,0.15);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.8rem 1.25rem;
+  border-radius: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0,212,170,0.25);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: var(--border-bright);
+  background: var(--surface);
+}
+{% endblock %}
+
+{% block content %}
+{% set is_positive = result == 'Positive' %}
+{% set result_class = 'positive' if is_positive else 'negative' %}
+{% set circumference = 3.14159 * 2 * 60 %}
+{% set offset = circumference * (1 - probability / 100) %}
+
+<div class="container">
+  <div class="result-page">
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <div class="result-badge {{ result_class }}">
+      {{ 'Positive Detection' if is_positive else 'Negative — Clear' }}
+    </div>
+
+    <div class="result-disease">{{ disease }}</div>
+    <h1 class="result-headline {{ result_class }}">{{ result }}</h1>
+    <p class="result-sub">Model prediction based on provided clinical values</p>
+
+    <div class="prob-container">
+      <div class="prob-ring-wrap">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <circle class="ring-bg" cx="70" cy="70" r="60"/>
+          <circle class="ring-fill {{ result_class }}" cx="70" cy="70" r="60"
+            stroke-dasharray="{{ circumference }}"
+            stroke-dashoffset="{{ circumference }}"
+            id="ring"
+            data-target="{{ offset }}"/>
+        </svg>
+        <div class="prob-label">
+          <span class="prob-num {{ result_class }}">{{ probability }}</span>
+          <span class="prob-unit">%</span>
+        </div>
+      </div>
+      <span class="prob-desc">Predicted probability of disease</span>
+    </div>
+
+    {% if is_positive %}
+    <div class="info-card warning">
+      <div class="info-card-title">⚠ Action Recommended</div>
+      <p>The model indicates a <strong style="color:var(--danger)">positive result</strong> for {{ disease }}. We strongly recommend consulting a certified medical professional for proper diagnosis and further evaluation. Do not rely solely on this screening result.</p>
+    </div>
+    {% else %}
+    <div class="info-card clear">
+      <div class="info-card-title">✓ Screening Result</div>
+      <p>The model did not detect indicators of {{ disease }} in the provided values. Continue maintaining a healthy lifestyle and consult a doctor for regular check-ups and professional medical advice.</p>
+    </div>
+    {% endif %}
+
+    <div class="actions">
+      <a href="javascript:history.back()" class="btn btn-secondary">← Retest</a>
+      <a href="/" class="btn btn-primary">New Screening</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    const ring = document.getElementById('ring');
+    if (ring) {
+      const target = parseFloat(ring.dataset.target);
+      setTimeout(() => {
+        ring.style.strokeDashoffset = target;
+      }, 100);
+    }
+  });
+</script>
+{% endblock %}
